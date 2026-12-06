@@ -129,7 +129,7 @@ export const en: Dictionary = {
         key: "education" as const,
         label: "Education",
         value: "Bachelor's Degree in Artificial Intelligence",
-        sub: "University of Abomey-Calavi · November 2023 – December 2026",
+        sub: "University of Abomey-Calavi · November 2023 – Present",
       },
       {
         key: "location" as const,
@@ -168,7 +168,7 @@ export const en: Dictionary = {
       {
         role: "Participant — DevFest Abomey-Calavi",
         company: "Google Developer Groups · GDG",
-        period: "2026",
+        period: "December 2026",
         location: "Abomey-Calavi, Benin",
         icon: "community",
         points: [
@@ -250,7 +250,7 @@ export const en: Dictionary = {
         tagline: "Intelligent WhatsApp Invoicing Assistant · Personal Product",
         description:
           "Full personal redesign and continuation after the BWAI 2026 hackathon to turn the team prototype into a standalone product: product branding, Benin-standard invoices with integrity QR Code, SHA-256 audit log, and 153 passing pytest tests.",
-        period: "2026",
+        period: "November 2026",
         status: "completed",
         category: "AI Product and NLP",
         context: "Personal project",
@@ -393,9 +393,9 @@ export const en: Dictionary = {
         title: "Fon to French Machine Translation",
         tagline: "Applied NLP research for a low-resource Beninese language",
         description:
-          "Designing a neural machine translation system from Fon to French: bilingual corpus preparation, tone and diacritic handling, and neural sequence model training.",
-        period: "In progress",
-        status: "ongoing",
+          "Designed a neural machine translation system from Fon to French: bilingual corpus preparation, tone and diacritic handling, and neural sequence model training.",
+        period: "October 2026",
+        status: "completed",
         category: "NLP Research",
         context: "Research and Academic project",
         contributionType: "research",
@@ -419,7 +419,7 @@ export const en: Dictionary = {
             "Supports digital inclusion for local Beninese languages through natural language processing.",
           ],
           privacyNote:
-            "Ongoing academic research project: source code and experimental notebooks will be published after evaluation.",
+            "Academic research project: source code and experimental notebooks are kept in a private academic repository.",
         },
       },
       {
@@ -618,7 +618,7 @@ export const en: Dictionary = {
       {
         degree: "Bachelor's Degree in Artificial Intelligence",
         school: "University of Abomey-Calavi",
-        period: "November 2023 – December 2026",
+        period: "November 2023 – Present",
         note: "Abomey-Calavi, Benin",
       },
       {

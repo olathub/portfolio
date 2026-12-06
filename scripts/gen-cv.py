@@ -237,11 +237,11 @@ class ContactHeaderRow(Flowable):
 CONTENT = {
     'fr': {
         'file': 'CV_Jean_Arthur_ALAPINI_FR.pdf',
-        'title': 'CV - Jean-Arthur Alapini (FR)',
+        'title': 'CV - Jean-Arthur ALAPINI (FR)',
         'subject': 'Intelligence Artificielle, recherche appliquée et ingénierie logicielle',
-        'name': 'Jean-Arthur Alapini',
+        'name': 'Jean-Arthur ALAPINI',
         'city': 'Abomey-Calavi, Bénin',
-        'footer_tpl': 'Jean-Arthur Alapini – Page {page} sur {total}',
+        'footer_tpl': 'Jean-Arthur ALAPINI – Page {page} sur {total}',
         'sections': {
             'profile': 'Profil',
             'education': 'Formation',
@@ -260,7 +260,7 @@ CONTENT = {
         'education': [
             {
                 'org': "Université d'Abomey-Calavi",
-                'date': 'Novembre 2023 – Décembre 2026',
+                'date': 'Novembre 2023 – En cours',
                 'degree': 'Licence en Intelligence Artificielle',
                 'location': 'Abomey-Calavi, Bénin',
                 'bullets': [],
@@ -302,7 +302,7 @@ CONTENT = {
             {
                 'title': 'KauriFact IA',
                 'subtitle': 'Assistant intelligent de facturation WhatsApp, Projet personnel',
-                'date': '2026',
+                'date': 'Novembre 2026',
                 'bullets': [
                     "Reprise et refonte personnelle complète après le hackathon BWAI 2026 pour "
                     "transformer le prototype d'équipe en un produit complet et autonome.",
@@ -326,7 +326,7 @@ CONTENT = {
             {
                 'title': 'Traduction automatique du fon vers le français',
                 'subtitle': 'Projet de recherche et académique',
-                'date': 'En cours',
+                'date': 'Octobre 2026',
                 'bullets': [
                     "Conception d'un système de traduction automatique neuronale pour le fon, "
                     "langue à faibles ressources du Bénin, vers le français : préparation du "
@@ -377,7 +377,7 @@ CONTENT = {
             },
             {
                 'title': 'DevFest Abomey-Calavi — GDG',
-                'date': '2026',
+                'date': 'Décembre 2026',
                 'role': 'Participant',
                 'location': 'Abomey-Calavi, Bénin',
                 'bullets': [
@@ -398,11 +398,11 @@ CONTENT = {
     },
     'en': {
         'file': 'CV_Jean_Arthur_ALAPINI_EN.pdf',
-        'title': 'CV - Jean-Arthur Alapini (EN)',
+        'title': 'CV - Jean-Arthur ALAPINI (EN)',
         'subject': 'Artificial Intelligence, applied research, and software engineering',
-        'name': 'Jean-Arthur Alapini',
+        'name': 'Jean-Arthur ALAPINI',
         'city': 'Abomey-Calavi, Benin',
-        'footer_tpl': 'Jean-Arthur Alapini – Page {page} of {total}',
+        'footer_tpl': 'Jean-Arthur ALAPINI – Page {page} of {total}',
         'sections': {
             'profile': 'Summary',
             'education': 'Education',
@@ -421,7 +421,7 @@ CONTENT = {
         'education': [
             {
                 'org': 'University of Abomey-Calavi',
-                'date': 'November 2023 – December 2026',
+                'date': 'November 2023 – Present',
                 'degree': "Bachelor's Degree in Artificial Intelligence",
                 'location': 'Abomey-Calavi, Benin',
                 'bullets': [],
@@ -463,7 +463,7 @@ CONTENT = {
             {
                 'title': 'KauriFact IA',
                 'subtitle': 'Intelligent WhatsApp Invoicing Assistant, Personal Project',
-                'date': '2026',
+                'date': 'November 2026',
                 'bullets': [
                     "Full personal redesign and continuation after the BWAI 2026 hackathon to "
                     "turn the team prototype into a standalone, production-minded product.",
@@ -487,9 +487,9 @@ CONTENT = {
             {
                 'title': 'Fon to French Machine Translation',
                 'subtitle': 'Research and Academic Project',
-                'date': 'In progress',
+                'date': 'October 2026',
                 'bullets': [
-                    "Designing a neural machine translation system from Fon, a low-resource "
+                    "Designed a neural machine translation system from Fon, a low-resource "
                     "language of Benin, to French: bilingual corpus preparation, tone and "
                     "diacritic handling, and neural sequence model training.",
                 ],
@@ -536,7 +536,7 @@ CONTENT = {
             },
             {
                 'title': 'DevFest Abomey-Calavi — GDG',
-                'date': '2026',
+                'date': 'December 2026',
                 'role': 'Participant',
                 'location': 'Abomey-Calavi, Benin',
                 'bullets': [
@@ -697,8 +697,8 @@ def build(lang, c, out_path):
         topMargin=MARGIN_TOP,
         bottomMargin=MARGIN_BOTTOM,
         title=c['title'],
-        author='Jean-Arthur Alapini',
-        creator='Jean-Arthur Alapini',
+        author='Jean-Arthur ALAPINI',
+        creator='Jean-Arthur ALAPINI',
         subject=c['subject'],
     )
 

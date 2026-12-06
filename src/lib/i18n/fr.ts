@@ -190,7 +190,7 @@ export const fr = {
         key: "education" as const,
         label: "Formation",
         value: "Licence en Intelligence Artificielle",
-        sub: "Université d'Abomey-Calavi · Novembre 2023 – Décembre 2026",
+        sub: "Université d'Abomey-Calavi · Novembre 2023 – En cours",
       },
       {
         key: "location" as const,
@@ -229,7 +229,7 @@ export const fr = {
       {
         role: "Participant — DevFest Abomey-Calavi",
         company: "Google Developer Groups · GDG",
-        period: "2026",
+        period: "Décembre 2026",
         location: "Abomey-Calavi, Bénin",
         icon: "community",
         points: [
@@ -311,7 +311,7 @@ export const fr = {
         tagline: "Assistant intelligent de facturation WhatsApp · Produit personnel",
         description:
           "Reprise et refonte personnelle complète après le hackathon BWAI 2026 pour transformer le prototype d'équipe en un produit complet : identité visuelle, factures Standard Bénin avec Code QR d'intégrité, journal d'audit SHA-256 et 153 tests pytest validés.",
-        period: "2026",
+        period: "Novembre 2026",
         status: "completed",
         category: "Produit IA et NLP",
         context: "Projet personnel",
@@ -455,8 +455,8 @@ export const fr = {
         tagline: "Recherche appliquée en NLP sur une langue à faibles ressources du Bénin",
         description:
           "Conception d'un système de traduction automatique neuronale pour le fon vers le français : préparation du corpus bilingue, traitement des tons et diacritiques, et entraînement de modèles neuronaux.",
-        period: "En cours",
-        status: "ongoing",
+        period: "Octobre 2026",
+        status: "completed",
         category: "Recherche NLP",
         context: "Projet de recherche et académique",
         contributionType: "research",
@@ -480,7 +480,7 @@ export const fr = {
             "Contribution à l'inclusion numérique des langues locales béninoises par le traitement automatique du langage.",
           ],
           privacyNote:
-            "Projet académique et de recherche actuellement en cours : le code et les expérimentations seront publiés après évaluation.",
+            "Projet académique et de recherche : le code et les expérimentations sont conservés dans un espace académique privé.",
         },
       },
       {
@@ -679,7 +679,7 @@ export const fr = {
       {
         degree: "Licence en Intelligence Artificielle",
         school: "Université d'Abomey-Calavi",
-        period: "Novembre 2023 – Décembre 2026",
+        period: "Novembre 2023 – En cours",
         note: "Abomey-Calavi, Bénin",
       },
       {

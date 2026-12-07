@@ -98,8 +98,8 @@ LINKEDIN_URL = 'https://linkedin.com/in/jean-arthur-alapini'
 LINKEDIN_SHORT = 'jean-arthur-alapini'
 GITHUB_URL = 'https://github.com/olathub'
 GITHUB_SHORT = 'olathub'
-PORTFOLIO_URL = 'https://olathub.github.io'
-PORTFOLIO_SHORT = 'olathub.github.io'
+PORTFOLIO_URL = 'https://olathub.github.io/portfolio'
+PORTFOLIO_SHORT = 'olathub.github.io/portfolio'
 
 
 # ── Flowable d'en-tête avec icônes vectorielles et liens cliquables ───────────
@@ -715,8 +715,8 @@ def build(lang, c, out_path):
             ('globe', PORTFOLIO_SHORT, PORTFOLIO_URL),
         ],
         CONTENT_W,
-        font_size=8.9,
-        gap=11.0,
+        font_size=8.6,
+        gap=8.5,
     ))
     story.append(Spacer(1, 1.5))
     story.append(ContactHeaderRow(

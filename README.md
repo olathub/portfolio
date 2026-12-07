@@ -1,212 +1,183 @@
-# Portfolio — Jean-Arthur ALAPINI
+# Next.js Bilingual Portfolio + Automated PDF Resume Starter
 
-**Site en ligne :** [https://olathub.github.io](https://olathub.github.io)
+Un modèle de **portfolio développeur / IA moderne, bilingue (FR / EN) et 100 % statique**, accompagné d'un **générateur de CV PDF en Python (ReportLab)** sur 2 pages en noir et blanc.
 
-Portfolio bilingue (français et anglais) de **Jean-Arthur ALAPINI**, étudiant en Intelligence Artificielle à l'Université d'Abomey-Calavi (Bénin), orienté recherche appliquée et ingénierie logicielle de bout en bout.
+Conçu pour être **forké, personnalisé et déployé gratuitement sur GitHub Pages en quelques minutes**, sans serveur ni base de données à administrer.
+
+- **Démo en ligne :** [https://olathub.github.io/portfolio](https://olathub.github.io/portfolio)
+- **Dépôt :** [https://github.com/olathub/portfolio](https://github.com/olathub/portfolio)
 
 ---
 
-## Fonctionnalités principales
+## Ce que tu obtiens prêt à l'emploi
 
-- **Bilinguisme fluide FR / EN :** sélecteur animé dans la barre de navigation avec persistance locale (`localStorage` et cookie `ja-locale`), dictionnaires strictement typés en TypeScript et mise à jour dynamique du titre de l'onglet.
-- **Thème clair et sombre :** bascule instantanée sans flash au chargement (`next-themes`) autour d'une palette teal et sable lisible sur tous les écrans.
-- **Études de cas interactives :** chaque carte projet ouvre une modale détaillée présentant le rôle exact, le contexte technique, le schéma d'architecture étape par étape, les branches GitHub clés et la stack complète.
-- **CV PDF bilingues générés par code :** script Python (`scripts/gen-cv.py`) produisant les CV ATS modernes en noir et blanc sur 2 pages (FR et EN) avec icônes vectorielles et liens courts cliquables, téléchargeables directement depuis le site.
-- **Export statique natif :** prêt pour un hébergement 24h/24 et gratuit sur GitHub Pages (`https://olathub.github.io`).
+- **Bilinguisme FR / EN typé :** tous les textes vivent dans `src/lib/i18n/fr.ts` et `src/lib/i18n/en.ts`. TypeScript impose que les deux langues gardent exactement la même structure — impossible d'oublier une traduction.
+- **Thème clair et sombre persistant :** palette personnalisable via des variables CSS (`oklch`) dans `src/app/globals.css`, bascule instantanée sans flash au chargement (`next-themes`).
+- **Cartes projets interactives avec modales d'étude de cas :** chaque carte ouvre une vue détaillée (rôle exact, problème, schéma visuel d'architecture, branches GitHub, stack et liens). Les projets sans dépôt public restent valorisés avec un badge dédié.
+- **Générateur de CV PDF bilingues par code (`scripts/gen-cv.py`) :** produis des CV ATS propres, en noir et blanc sur 2 pages, avec icônes vectorielles et liens cliquables, directement servis dans `public/cv/`.
+- **Déploiement GitHub Pages automatique et adaptatif :** le workflow `.github/workflows/deploy.yml` détecte automatiquement le nom de ton dépôt (`<user>.github.io` à la racine ou `<user>.github.io/<nom-du-repo>` en sous-dossier) et déploie `out/` à chaque `git push` sur `main`.
+- **Accessibilité et animations sobres :** respect de `prefers-reduced-motion`, navigation clavier, HTML sémantique et Framer Motion.
 
 ## Stack technique
 
-- **Framework :** Next.js 16 (App Router, export statique `output: "export"`), React 19, TypeScript
-- **Interface et animations :** Tailwind CSS 4, shadcn/ui (Radix UI), Framer Motion, Lucide Icons, `next-themes`
-- **Génération des CV PDF :** Python 3, ReportLab
-- **Déploiement continu :** GitHub Actions vers GitHub Pages
+| Couche | Technologies |
+| --- | --- |
+| Front-end | Next.js 16 (App Router, `output: "export"`), React 19, TypeScript |
+| Style et UI | Tailwind CSS 4, shadcn/ui (Radix UI), Framer Motion, Lucide Icons, `next-themes` |
+| Génération CV PDF | Python 3, ReportLab |
+| CI / Déploiement | GitHub Actions vers GitHub Pages |
 
 ---
 
-## Structure du projet
+## Démarrage rapide
 
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── deploy.yml                  # Build Next.js et déploiement automatique sur GitHub Pages
-├── public/
-│   ├── .nojekyll                       # Empêche Jekyll d'ignorer le dossier _next/ sur GitHub Pages
-│   ├── cv/
-│   │   ├── CV_Jean_Arthur_ALAPINI_FR.pdf
-│   │   ├── CV_Jean_Arthur_ALAPINI_EN.pdf
-│   │   └── CV_Jean_Arthur_ALAPINI.pdf  # Alias FR conservé pour compatibilité
-│   └── images/
-│       └── projects/                   # Visuels des projets (SVG et JPG)
-├── scripts/
-│   └── gen-cv.py                       # Générateur des CV PDF bilingues (2 pages, noir et blanc)
-├── src/
-│   ├── app/
-│   │   ├── globals.css                 # Palette clair/sombre, polices et animations CSS
-│   │   ├── layout.tsx                  # Métadonnées SEO statiques, polices Google Fonts et providers
-│   │   └── page.tsx                    # Assemblage des sections du portfolio
-│   ├── components/
-│   │   ├── portfolio/                  # Navbar, Hero, About, Experience, Projects, Skills, Education, Contact, Footer
-│   │   └── ui/                         # Composants shadcn/ui (Dialog, DropdownMenu, Toast, etc.)
-│   └── lib/
-│       ├── i18n/
-│       │   ├── fr.ts                   # Dictionnaire français (source de vérité du type Dictionary)
-│       │   ├── en.ts                   # Dictionnaire anglais (structure vérifiée par TypeScript)
-│       │   ├── index.tsx               # LanguageProvider, useI18n(), downloadCv()
-│       │   └── types.ts                # Type Locale ("fr" | "en")
-│       └── portfolio-data.ts           # Constantes neutres (identité, liens, bandeau techno, certifications)
-├── next.config.ts                      # Configuration Next.js (output: "export", images non optimisées)
-├── package.json
-└── tsconfig.json
+### Prérequis
+
+- **Node.js 20+** (inclut `npm`)
+- **Git**
+- **Python 3.9+** avec `reportlab` *(uniquement si tu souhaites régénérer les CV PDF)*
+
+### 1. Forker ou cloner le projet
+
+Clique sur **Fork** sur GitHub (recommandé si tu veux déployer ta propre version), puis clone ton dépôt :
+
+```bash
+git clone https://github.com/<ton-username>/portfolio.git
+cd portfolio
 ```
 
+### 2. Installer et lancer en local selon ton système
+
+#### Windows (PowerShell ou CMD)
+
+```powershell
+# Installer les outils si nécessaire
+winget install OpenJS.NodeJS.LTS
+winget install Git.Git
+winget install Python.Python.3.12
+
+# Installer les dépendances et démarrer le serveur local
+npm install
+npm run dev
+```
+
+> **Astuce Windows :** si PowerShell bloque l'exécution de `npm.ps1`, utilise l'Invite de commandes (`cmd.exe`) ou lance `node node_modules\next\dist\bin\next dev -p 3000`.
+
+#### Linux (Ubuntu / Debian)
+
+```bash
+sudo apt update
+sudo apt install -y git curl python3 python3-pip fonts-freefont-ttf
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+npm install
+npm run dev
+```
+
+#### macOS (Homebrew)
+
+```bash
+brew install node@20 git python
+
+npm install
+npm run dev
+```
+
+Ouvre ensuite **[http://localhost:3000](http://localhost:3000)** dans ton navigateur.
+
 ---
 
-## Prérequis
+## Adapter le portfolio à ton profil (Check-list)
 
-- **Node.js** version 20 ou supérieure (inclut `npm`)
-- **Git**
-- **Python 3.9+** et la bibliothèque `reportlab` (uniquement pour régénérer les CV PDF)
+Le projet est organisé pour séparer strictement **les données** du **design**. Tu peux te l'approprier en modifiant 5 endroits :
 
----
+1. **Identité, réseaux et liens neutres** → `src/lib/portfolio-data.ts`
+   - Modifie `identity` (prénom, nom, initiales, e-mail, téléphone, GitHub, LinkedIn, `portfolioUrl`), la liste `marqueeTech` et `certifications`.
+2. **Textes français et anglais** → `src/lib/i18n/fr.ts` et `src/lib/i18n/en.ts`
+   - Mets à jour `meta` (SEO), `profile`, `hero`, `about`, `experience`, `projects.items`, `skills` et `education`.
+   - L'extrait de code animé dans le Hero se trouve dans `hero.code` (tu peux y mettre un extrait de ton langage favori).
+3. **Visuels et icône** → `public/`
+   - Remplace les couvertures de projets dans `public/images/projects/` (SVG ou JPG/PNG).
+   - Remplace le favicon dans `public/ja-icon.svg`.
+4. **Couleurs et typographie** → `src/app/globals.css` et `src/app/layout.tsx`
+   - Ajuste les variables CSS (`--primary`, `--sand`, `--background`, `--card`) dans `:root` (mode clair) et `.dark` (mode sombre).
+   - Change les polices Google Fonts (`Sora`, `Inter`, `JetBrains_Mono`) dans `src/app/layout.tsx`.
+5. **CV PDF personnalisés** → `scripts/gen-cv.py`
+   - Mets à jour tes coordonnées et le dictionnaire `CONTENT` (`fr` et `en`), puis génère les PDF :
 
-## Installation et exécution locale
-
-### Windows (PowerShell ou Invite de commandes)
-
-1. **Installer les outils** (si nécessaire, via `winget` dans PowerShell) :
-
-   ```powershell
-   winget install OpenJS.NodeJS.LTS
-   winget install Git.Git
-   winget install Python.Python.3.12
-   ```
-
-2. **Cloner le dépôt et installer les dépendances :**
-
-   ```powershell
-   git clone https://github.com/olathub/olathub.github.io.git
-   cd olathub.github.io
-   npm install
-   ```
-
-3. **Lancer le serveur de développement :**
-
-   ```powershell
-   npm run dev
-   ```
-
-   *(Sous PowerShell, si la politique d'exécution bloque `npm.ps1`, utilise l'Invite de commandes CMD ou lance directement `node node_modules\next\dist\bin\next dev -p 3000`.)*
-
-   Le portfolio est accessible sur **http://localhost:3000**.
-
-4. **Régénérer les CV PDF (optionnel) :**
-
-   ```powershell
+   ```bash
    python -m pip install reportlab
    python scripts/gen-cv.py
    ```
 
----
+   Les PDF générés dans `public/cv/` sont automatiquement reliés aux boutons de téléchargement du site.
 
-### Linux (Ubuntu / Debian)
+### Ajouter une troisième langue (exemple : espagnol)
 
-1. **Installer les prérequis :**
-
-   ```bash
-   sudo apt update
-   sudo apt install -y git curl python3 python3-pip fonts-freefont-ttf
-   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-   sudo apt install -y nodejs
-   ```
-
-2. **Cloner le dépôt et installer les dépendances :**
-
-   ```bash
-   git clone https://github.com/olathub/olathub.github.io.git
-   cd olathub.github.io
-   npm install
-   ```
-
-3. **Lancer le serveur de développement :**
-
-   ```bash
-   npm run dev
-   ```
-
-   Ouvre ensuite **http://localhost:3000** dans ton navigateur.
-
-4. **Régénérer les CV PDF (optionnel) :**
-
-   ```bash
-   python3 -m pip install --user reportlab
-   python3 scripts/gen-cv.py
-   ```
+1. Étends le type `Locale` dans `src/lib/i18n/types.ts` (`"fr" | "en" | "es"`).
+2. Crée `src/lib/i18n/es.ts` typé `Dictionary` (TypeScript te guidera sur chaque champ requis).
+3. Enregistre le dictionnaire dans `src/lib/i18n/index.tsx` et ajoute l'option dans `src/components/portfolio/language-toggle.tsx`.
 
 ---
 
-### macOS
+## Architecture du dépôt
 
-1. **Installer les prérequis via Homebrew :**
-
-   ```bash
-   brew install node@20 git python
-   ```
-
-2. **Cloner le dépôt et installer les dépendances :**
-
-   ```bash
-   git clone https://github.com/olathub/olathub.github.io.git
-   cd olathub.github.io
-   npm install
-   ```
-
-3. **Lancer le serveur de développement :**
-
-   ```bash
-   npm run dev
-   ```
-
-   Le site est accessible sur **http://localhost:3000**.
-
-4. **Régénérer les CV PDF (optionnel) :**
-
-   ```bash
-   python3 -m pip install reportlab
-   python3 scripts/gen-cv.py
-   ```
+```text
+.
+├── .github/workflows/deploy.yml    # Build et déploiement GitHub Pages (basePath auto-détecté)
+├── public/
+│   ├── .nojekyll                   # Indispensable pour servir _next/ sur GitHub Pages
+│   ├── cv/                         # CV PDF téléchargeables (FR et EN)
+│   └── images/projects/            # Visuels des cartes projets
+├── scripts/
+│   └── gen-cv.py                   # Script Python ReportLab générant les CV 2 pages
+├── src/
+│   ├── app/                        # layout.tsx, page.tsx, globals.css
+│   ├── components/
+│   │   ├── portfolio/              # Sections modulaires (Navbar, Hero, About, Projects, etc.)
+│   │   └── ui/                     # Primitives shadcn/ui (Dialog, DropdownMenu, Toast...)
+│   └── lib/
+│       ├── i18n/                   # Dictionnaires FR/EN et provider client
+│       └── portfolio-data.ts       # Constantes neutres + helper withBasePath()
+├── next.config.ts                  # Export statique Next.js (output: "export")
+└── package.json
+```
 
 ---
 
-## Personnalisation et mise à jour
+## Déployer ta version sur GitHub Pages
 
-- **Modifier les textes (FR et EN) :** édite `src/lib/i18n/fr.ts` et `src/lib/i18n/en.ts`. TypeScript impose une synchronisation stricte entre les deux dictionnaires : toute clé ajoutée ou renommée dans `fr.ts` doit être reportée dans `en.ts`.
-- **Modifier les coordonnées, liens ou technologies :** édite `src/lib/portfolio-data.ts`.
-- **Ajouter un projet :** ajoute une nouvelle entrée dans `projects.items` dans `src/lib/i18n/fr.ts` et `src/lib/i18n/en.ts`, puis place son visuel dans `public/images/projects/`.
-- **Mettre à jour les CV PDF :** modifie le dictionnaire `CONTENT` dans `scripts/gen-cv.py`, puis exécute :
+1. Pousse ton dépôt personnalisé sur GitHub sur la branche `main` (nommé `portfolio`, `<ton-username>.github.io` ou n'importe quel autre nom).
+2. Dans ton dépôt GitHub, ouvre **Settings → Pages → Build and deployment → Source** et sélectionne **GitHub Actions**.
+3. À chaque `git push` sur `main`, GitHub Actions compile le site statique et le publie automatiquement :
+   - Si le dépôt s'appelle **`<ton-username>.github.io`** → `https://<ton-username>.github.io/`
+   - Sinon (ex. **`portfolio`**) → `https://<ton-username>.github.io/portfolio/`
 
-  ```bash
-  python scripts/gen-cv.py
-  ```
+Pour tester le build statique localement avant de pousser :
 
-  Les trois fichiers dans `public/cv/` sont régénérés automatiquement et vérifiés sur 2 pages exactes.
+```bash
+npm run build
+```
 
-- **Vérifier le build statique localement avant un push :**
-
-  ```bash
-  npm run build
-  ```
-
-  Le site statique prêt pour la production est généré dans le dossier `out/`.
+Le résultat prêt à héberger (GitHub Pages, Netlify, Cloudflare Pages, Vercel) est généré dans `out/`.
 
 ---
 
-## Déploiement continu sur GitHub Pages
+## Idées d'améliorations et contributions
 
-Le workflow `.github/workflows/deploy.yml` se déclenche automatiquement à chaque `git push` sur la branche `main` (ou manuellement depuis l'onglet **Actions** du dépôt) :
+Ce dépôt est pensé comme une base saine que tu peux enrichir librement. Quelques pistes faciles à ajouter :
 
-1. Installation propre des dépendances (`npm ci`) sur Node.js 20.
-2. Compilation et export statique Next.js dans `out/` (`npm run build`).
-3. Ajout du fichier `out/.nojekyll` et publication directe vers GitHub Pages.
+- **Palette de commandes (`Ctrl + K`)** pour naviguer au clavier (`cmdk` est déjà installé).
+- **Statistiques GitHub en direct** (dépôts épinglés ou graphe de contributions).
+- **Articles / notes techniques en MDX** pour documenter tes projets en profondeur.
+- **Formulaire de contact connecté** (Formspree, Web3Forms ou Resend) en complément des liens directs.
+- **Domaine personnalisé** via un fichier `public/CNAME` sur GitHub Pages.
 
-Quelques dizaines de secondes après le push, les changements sont en ligne sur **[https://olathub.github.io](https://olathub.github.io)**.
+Les issues, suggestions et Pull Requests d'amélioration du modèle sont les bienvenues !
+
+---
+
+## Crédits
+
+Créé initialement par **Jean-Arthur ALAPINI** ([@olathub](https://github.com/olathub)). Libre à toi de réutiliser, adapter et faire évoluer cette base pour ton propre portfolio.

@@ -28,8 +28,8 @@ export const identity = {
   github: "https://github.com/olathub",
   githubUsername: "olathub",
   githubHandle: "@olathub",
-  portfolioUrl: "https://olathub.github.io",
-  portfolioDisplay: "olathub.github.io",
+  portfolioUrl: "https://olathub.github.io/portfolio",
+  portfolioDisplay: "olathub.github.io/portfolio",
 } as const;
 
 /** CV téléchargeable — une version par langue. */
